@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tolqin GT — elektr gran-turizmo</title>
+  <meta name="description" content="Tolqin GT: 0–100 km/soat 2,9 soniyada, bir zaryadda 620 km. Rangini tanlang va test-drayvga yoziling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Asosiy qismga o'tish</a>
+
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" aria-label="Tolqin, bosh sahifa">Tolqin</a>
+    <nav aria-label="Bo'limlar">
+      <ul class="nav__links">
+        <li><a href="#tezlik">Tezlik</a></li>
+        <li><a href="#rang">Rang tanlash</a></li>
+        <li><a href="#masofa">Masofa</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--solid btn--small" href="#test">Test-drayvga yozilish</a>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <h1 class="hero__title" id="heroTitle">Tolqin GT</h1>
+        <p class="hero__lede">To'liq elektr gran-turizmo. Yuz kilometrgacha 2,9 soniyada, bir zaryadda esa Toshkentdan Buxorogacha.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#test">Test-drayvga yozilish</a>
+          <a class="btn btn--ghost" href="#rang">Rangini tanlash</a>
+        </div>
+      </div>
+      <div class="hero__stage" aria-hidden="false">
+        <div class="car car--hero" data-car="hero"></div>
+        <div class="road" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- SPRINT -->
+    <section class="sprint" id="tezlik" aria-labelledby="sprintTitle">
+      <div class="sprint__sticky">
+        <div class="sprint__lines" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h2 class="sprint__title" id="sprintTitle">Sahifani pastga aylantiring — bu sizning gaz pedalingiz.</h2>
+        <div class="gauge">
+          <svg class="gauge__svg" viewBox="0 0 320 320" aria-hidden="true">
+            <circle class="gauge__track" cx="160" cy="160" r="130" />
+            <circle class="gauge__fill" id="gaugeFill" cx="160" cy="160" r="130" />
+            <g id="gaugeTicks"></g>
+          </svg>
+          <p class="gauge__readout" aria-live="off">
+            <span class="gauge__num" id="speedNum">0</span>
+            <span class="gauge__unit">km/soat</span>
+          </p>
+        </div>
+        <p class="sprint__time"><span id="sprintTime">0,0</span> soniya</p>
+        <p class="sprint__done" id="sprintDone">Yuzga yetdi. Ikki ta elektromotor, 480 kVt, va hech qanday shovqin.</p>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section class="specs" aria-labelledby="specsTitle">
+      <h2 class="section-title" id="specsTitle">Raqamlarda</h2>
+      <dl class="specs__list">
+        <div><dt>0–100 km/soat</dt><dd>2,9 s</dd></div>
+        <div><dt>Bir zaryadda (WLTP)</dt><dd>620 km</dd></div>
+        <div><dt>Quvvat</dt><dd>480 kVt</dd></div>
+        <div><dt>Maksimal tezlik</dt><dd>265 km/soat</dd></div>
+        <div><dt>Zaryad, 10% dan 80% gacha</dt><dd>18 daq</dd></div>
+        <div><dt>Vazn</dt><dd>1 940 kg</dd></div>
+      </dl>
+    </section>
+
+    <!-- CONFIGURATOR -->
+    <section class="config" id="rang" aria-labelledby="configTitle">
+      <div class="config__head">
+        <h2 class="section-title" id="configTitle">O'zingiznikini yig'ing</h2>
+        <p class="config__intro">Rang va diskni tanlang — mashina va narx darhol yangilanadi.</p>
+      </div>
+      <div class="config__grid">
+        <div class="config__stage">
+          <div class="car car--config" data-car="config"></div>
+          <p class="config__caption" id="configCaption">Za‘faron, Turbina 20″ disklar</p>
+        </div>
+        <form class="config__controls" id="configForm" onsubmit="return false">
+          <fieldset class="opt">
+            <legend>Kuzov rangi: <strong id="paintName">Za‘faron</strong></legend>
+            <div class="swatches" id="swatches"></div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend>Disklar: <strong id="wheelName">Turbina 20″</strong></legend>
+            <div class="wheels" id="wheelOpts"></div>
+          </fieldset>
+          <div class="price">
+            <p class="price__label">Jami narx</p>
+            <p class="price__value"><span id="priceNum">68 400</span> $</p>
+            <p class="price__note">Bazaviy narx 68 400 $. Yetkazib berish O'zbekiston bo'ylab bepul.</p>
+          </div>
+          <a class="btn btn--solid btn--wide" href="#test" id="configCta">Shu tanlov bilan test-drayv</a>
+        </form>
+      </div>
+    </section>
+
+    <!-- RANGE -->
+    <section class="range" id="masofa" aria-labelledby="rangeTitle">
+      <div class="range__inner">
+        <div class="range__text">
+          <h2 class="section-title" id="rangeTitle">Toshkentdan Buxorogacha — bitta zaryadda</h2>
+          <p>570 km yo'l, Samarqanddan o'tib. Manzilga yetganda batareyada hali 8% qoladi.</p>
+          <dl class="range__read">
+            <div><dt>Bosib o'tildi</dt><dd><span id="kmNum">0</span> km</dd></div>
+            <div><dt>Batareya</dt><dd><span id="batNum">100</span>%</dd></div>
+          </dl>
+          <div class="battery" aria-hidden="true"><span id="batBar"></span></div>
+          <button class="btn btn--light" type="button" id="replayRoute">Yo'lni qaytadan yurish</button>
+        </div>
+        <div class="range__map">
+          <svg viewBox="0 0 760 320" role="img" aria-label="Toshkent, Samarqand va Buxoro orqali o'tuvchi marshrut xaritasi">
+            <defs>
+              <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.2" fill="currentColor" opacity=".18" />
+              </pattern>
+            </defs>
+            <rect width="760" height="320" fill="url(#dots)" />
+            <path id="routeBase" class="route route--base" d="M620 70 C590 120 520 170 484 188 S420 232 397 235 S290 200 238 190 S170 215 142 223" />
+            <path id="routeLive" class="route route--live" d="M620 70 C590 120 520 170 484 188 S420 232 397 235 S290 200 238 190 S170 215 142 223" />
+            <g class="city" data-km="0" transform="translate(620 70)"><circle r="7" /><text x="14" y="-10">Toshkent</text></g>
+            <g class="city" data-km="300" transform="translate(397 235)"><circle r="7" /><text x="-30" y="34">Samarqand</text></g>
+            <g class="city" data-km="570" transform="translate(142 223)"><circle r="7" /><text x="-40" y="34">Buxoro</text></g>
+            <circle id="routeDot" class="route__dot" r="9" cx="620" cy="70" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="book" id="test" aria-labelledby="bookTitle">
+      <div class="book__text">
+        <h2 class="section-title" id="bookTitle">Rulga o'tiring</h2>
+        <p>Test-drayv 40 daqiqa davom etadi, shahar ichida va trassada. Haydovchilik guvohnomasini olib keling — qolganini o'zimiz tayyorlaymiz.</p>
+        <p class="book__choice" id="bookChoice">Siz tanlagan: Za‘faron, Turbina 20″ disklar</p>
+      </div>
+      <div class="book__panel">
+        <form class="form" id="bookForm" novalidate>
+          <div class="field">
+            <label for="fName">Ismingiz</label>
+            <input id="fName" name="name" type="text" autocomplete="name" aria-describedby="eName" />
+            <p class="field__err" id="eName"></p>
+          </div>
+          <div class="field">
+            <label for="fPhone">Telefon raqam</label>
+            <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" aria-describedby="ePhone" />
+            <p class="field__err" id="ePhone"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fCity">Shahar</label>
+              <select id="fCity" name="city" aria-describedby="eCity">
+                <option value="">Tanlang</option>
+                <option>Toshkent</option>
+                <option>Samarqand</option>
+                <option>Buxoro</option>
+                <option>Farg'ona</option>
+              </select>
+              <p class="field__err" id="eCity"></p>
+            </div>
+            <div class="field">
+              <label for="fDate">Sana</label>
+              <input id="fDate" name="date" type="date" aria-describedby="eDate" />
+              <p class="field__err" id="eDate"></p>
+            </div>
+          </div>
+          <button class="btn btn--solid btn--wide" type="submit">Test-drayvni band qilish</button>
+        </form>
+        <div class="done" id="bookDone" role="status" hidden>
+          <svg class="done__check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" /><path d="M15 27 l7 7 l15 -16" /></svg>
+          <h3>Test-drayv band qilindi</h3>
+          <p id="doneText"></p>
+          <button class="btn btn--ghost" type="button" id="bookAgain">Boshqa sanani band qilish</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__logo">Tolqin</p>
+    <p>Toshkent, Amir Temur ko'chasi 108. Har kuni 9:00 dan 20:00 gacha.</p>
+    <p class="foot__small">Tolqin GT — konsept loyiha. Ko'rsatkichlar namuna sifatida berilgan.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
